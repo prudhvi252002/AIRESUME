@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Maker</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: auto; padding: 40px; background: #f7f7f7; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px #ddd; margin-bottom: 20px; }
+        textarea { width: 100%; height: 180px; }
+        button { padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; }
+        pre { white-space: pre-wrap; background: #f0f0f0; padding: 20px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>AI Resume Maker</h1>
+    <p>Upload your resume and paste a job description. AI will enhance your resume for ATS.</p>
+    <input type="file" id="resume" accept=".pdf,.docx"><br><br>
+    <textarea id="jd" placeholder="Paste Job Description here"></textarea><br><br>
+    <button onclick="enhanceResume()">Enhance Resume with AI</button>
+</div>
+
+<div class="card" id="result" style="display:none;">
+    <h2>Result</h2>
+    <h3 id="score"></h3>
+    <p><b>Matched Keywords:</b> <span id="matched"></span></p>
+    <p><b>Missing Keywords:</b> <span id="missing"></span></p>
+    <pre id="enhanced"></pre>
+    <a id="download" target="_blank">Download PDF</a>
+</div>
+
+<script>
+async function enhanceResume() {
+    const file = document.getElementById('resume').files[0];
+    const jd = document.getElementById('jd').value;
+    if (!file || !jd) {
+        alert('Please upload resume and paste JD');
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('resume', file);
+    formData.append('jobDescription', jd);
+
+    const res = await fetch('http://localhost:8080/api/resume/enhance', {
+        method: 'POST',
+        body: formData
+    });
+
+    const data = await res.json();
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('score').innerText = 'ATS Score: ' + data.atsScore + '%';
+    document.getElementById('matched').innerText = data.matchedKeywords.join(', ');
+    document.getElementById('missing').innerText = data.missingKeywords.join(', ');
+    document.getElementById('enhanced').innerText = data.enhancedResume;
+    document.getElementById('download').href = 'http://localhost:8080/api/resume/' + data.resumeId + '/download/pdf';
+}
+</script>
+</body>
+</html>
