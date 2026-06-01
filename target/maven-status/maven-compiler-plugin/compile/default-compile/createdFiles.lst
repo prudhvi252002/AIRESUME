@@ -1,11 +1,11 @@
-com\airesume\AiResumeMakerApplication.class
 com\airesume\dto\ResumeEnhanceResponse.class
-com\airesume\entity\Resume.class
 com\airesume\controller\HealthController.class
 com\airesume\controller\ResumeController.class
 com\airesume\repository\ResumeRepository.class
 com\airesume\service\ResumeParserService.class
-com\airesume\service\AtsScoreService.class
 com\airesume\service\AiService.class
 com\airesume\service\PdfExportService.class
+com\airesume\AiResumeMakerApplication.class
+com\airesume\entity\Resume.class
+com\airesume\service\AtsScoreService.class
 com\airesume\service\ResumeEnhancerService.class

@@ -15,7 +15,7 @@ This project lets a user upload a basic resume, paste a Job Description, and gen
 
 ## Tech Stack
 
-- Java 17
+- Java 21+
 - Spring Boot 3
 - Spring Web
 - Spring Data JPA
@@ -31,11 +31,33 @@ This project lets a user upload a basic resume, paste a Job Description, and gen
 mvn spring-boot:run
 ```
 
+On Windows, you can also use the included Maven wrapper:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+To rebuild the frontend TypeScript after UI changes:
+
+```bash
+npm install
+npm run build:frontend
+```
+
 App runs on:
 
 ```text
 http://localhost:8080
 ```
+
+Open that URL in your browser to use the resume maker UI.
+
+## Frontend Files
+
+- `src/main/resources/static/index.html` - page markup
+- `src/main/resources/static/styles.css` - UI styling
+- `src/main/frontend/app.ts` - TypeScript source
+- `src/main/resources/static/app.js` - compiled browser JavaScript
 
 ## Add AI API Key
 
@@ -50,6 +72,12 @@ Or edit `src/main/resources/application.properties`.
 Without an API key, the app returns demo enhanced content so you can test the flow.
 
 ## API
+
+### Health Check
+
+```http
+GET /api/health
+```
 
 ### Enhance Resume
 
