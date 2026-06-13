@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Maker</title>
+  <link rel="stylesheet" href="/tailwind.css" />
+</head>
+<body class="min-h-screen text-slate-100 antialiased">
+  <main class="mx-auto flex min-h-screen w-full max-w-7xl items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
+    <section class="grid w-full gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <article class="card-surface rounded-3xl p-8 shadow-2xl lg:p-10">
+        <p class="text-sm uppercase tracking-[0.35em] text-sky-200">AI Resume Maker</p>
+        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">Craft ATS-ready resumes in minutes.</h1>
+        <p class="mt-4 max-w-xl text-slate-200/90">Upload a resume, paste a job description, and generate a polished version with keyword insights and a downloadable PDF.</p>
+
+        <form id="resume-form" class="mt-8 space-y-6">
+          <label class="block rounded-2xl border border-slate-700 bg-slate-900/70 p-4 shadow-inner shadow-slate-950/30">
+            <span class="mb-2 block text-sm font-medium text-slate-200">Resume file</span>
+            <input id="resume" type="file" accept=".pdf,.docx" class="w-full text-sm text-slate-100 file:mr-4 file:rounded-full file:border file:border-slate-600 file:bg-slate-800 file:px-4 file:py-2 file:text-slate-100 hover:file:bg-slate-700" required />
+          </label>
+
+          <label class="block rounded-2xl border border-slate-700 bg-slate-900/70 p-4 shadow-inner shadow-slate-950/30">
+            <span class="mb-2 block text-sm font-medium text-slate-200">Job description</span>
+            <textarea id="jd" rows="8" class="w-full rounded-2xl border border-slate-700 bg-slate-950/90 p-4 text-slate-100 shadow-inner shadow-slate-950/40 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-500/30" placeholder="Paste the role requirements, keywords, and priorities here..." required></textarea>
+          </label>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="rounded-full bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-400/15 transition hover:scale-[1.02] hover:shadow-cyan-400/25">Enhance Resume</button>
+            <p id="status-message" class="text-sm text-slate-300">Ready to generate an ATS-friendly version.</p>
+          </div>
+        </form>
+      </article>
+
+      <aside class="card-surface rounded-3xl p-8 lg:p-10">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm uppercase tracking-[0.35em] text-cyan-100/85">Result</p>
+            <h2 class="mt-3 text-2xl font-semibold text-white">AI feedback summary</h2>
+          </div>
+          <span class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-emerald-100">Live</span>
+        </div>
+
+        <div id="result-card" class="mt-6 hidden rounded-3xl border border-slate-800 bg-slate-900/70 p-5 shadow-inner shadow-slate-950/40">
+          <h3 id="score" class="text-xl font-semibold text-white">ATS Score: —</h3>
+          <div class="mt-5 space-y-4 text-sm text-slate-200">
+            <p><span class="font-semibold text-cyan-100">Matched keywords:</span> <span id="matched" class="text-slate-100">—</span></p>
+            <p><span class="font-semibold text-rose-100">Missing keywords:</span> <span id="missing" class="text-slate-100">—</span></p>
+          </div>
+          <pre id="enhanced" class="mt-5 max-h-72 overflow-auto rounded-2xl border border-slate-800 bg-slate-950/90 p-4 text-sm leading-6 text-slate-100">Your enhanced resume content will appear here.</pre>
+          <a id="download-link" href="#" class="mt-5 hidden inline-flex items-center rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-white">Download PDF</a>
+        </div>
+
+        <div class="mt-6 rounded-3xl border border-slate-800 bg-slate-900/70 p-5 text-sm text-slate-200 shadow-inner shadow-slate-950/40">
+          <p class="font-semibold text-white">What you get</p>
+          <ul class="mt-3 space-y-2 text-slate-200/90">
+            <li>• ATS-friendly wording and keyword suggestions</li>
+            <li>• Quick resume score feedback</li>
+            <li>• PDF download for the enhanced version</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
